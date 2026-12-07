@@ -1,0 +1,674 @@
+{
+ "inv_001.pdf": {
+  "expect": {
+   "invoice_number": "INV-20240001",
+   "invoice_date": "2024-02-08",
+   "supplier_name": "Blue Ocean Supplies Ltd",
+   "customer_name": "Delta Clinic",
+   "subtotal": 1984.73,
+   "tax": 297.71,
+   "total": 2282.44,
+   "currency": "GBP",
+   "line_items": [
+    {
+     "description": "Office Chair",
+     "quantity": 3,
+     "unit_price": 121.47,
+     "amount": 364.41
+    },
+    {
+     "description": "Laptop Stand",
+     "quantity": 2,
+     "unit_price": 247.28,
+     "amount": 494.56
+    },
+    {
+     "description": "Notebook Pack",
+     "quantity": 6,
+     "unit_price": 176.92,
+     "amount": 1061.52
+    },
+    {
+     "description": "Wireless Mouse",
+     "quantity": 4,
+     "unit_price": 16.06,
+     "amount": 64.24
+    }
+   ]
+  },
+  "expect_review": false
+ },
+ "inv_002.pdf": {
+  "expect": {
+   "invoice_number": "INV-20240002",
+   "invoice_date": "2024-01-08",
+   "supplier_name": "Acme Trading Ltd",
+   "customer_name": "Delta Clinic",
+   "subtotal": 3260.9,
+   "tax": 489.13,
+   "total": 3750.03,
+   "currency": "EUR",
+   "line_items": [
+    {
+     "description": "Printer Paper A4",
+     "quantity": 10,
+     "unit_price": 41.52,
+     "amount": 415.2
+    },
+    {
+     "description": "HDMI Adapter",
+     "quantity": 10,
+     "unit_price": 284.57,
+     "amount": 2845.7
+    }
+   ]
+  },
+  "expect_review": false
+ },
+ "inv_003.png": {
+  "expect": {
+   "invoice_number": "INV-20240003",
+   "invoice_date": "2024-10-07",
+   "supplier_name": "Orbit Electronics Ltd",
+   "customer_name": "Delta Clinic",
+   "subtotal": 1848.5,
+   "tax": 0.0,
+   "total": 1848.5,
+   "currency": "GBP",
+   "line_items": [
+    {
+     "description": "Laptop Stand",
+     "quantity": 7,
+     "unit_price": 47.56,
+     "amount": 332.92
+    },
+    {
+     "description": "USB-C Cable",
+     "quantity": 10,
+     "unit_price": 96.0,
+     "amount": 960.0
+    },
+    {
+     "description": "Printer Paper A4",
+     "quantity": 2,
+     "unit_price": 176.57,
+     "amount": 353.14
+    },
+    {
+     "description": "Laptop Stand",
+     "quantity": 6,
+     "unit_price": 33.74,
+     "amount": 202.44
+    }
+   ]
+  },
+  "expect_review": false
+ },
+ "inv_004.jpg": {
+  "expect": {
+   "invoice_number": "INV-20240004",
+   "invoice_date": "2024-05-20",
+   "supplier_name": "Blue Ocean Supplies Ltd",
+   "customer_name": "Rahim Stores",
+   "subtotal": 3458.64,
+   "tax": 518.8,
+   "total": 3977.44,
+   "currency": "GBP",
+   "line_items": [
+    {
+     "description": "Desk Lamp",
+     "quantity": 8,
+     "unit_price": 177.74,
+     "amount": 1421.92
+    },
+    {
+     "description": "USB-C Cable",
+     "quantity": 6,
+     "unit_price": 93.43,
+     "amount": 560.58
+    },
+    {
+     "description": "LED Monitor",
+     "quantity": 4,
+     "unit_price": 29.15,
+     "amount": 116.6
+    },
+    {
+     "description": "Keyboard",
+     "quantity": 9,
+     "unit_price": 151.06,
+     "amount": 1359.54
+    }
+   ]
+  },
+  "expect_review": false
+ },
+ "inv_005.tiff": {
+  "expect": {
+   "invoice_number": "INV-20240005",
+   "invoice_date": "2024-12-12",
+   "supplier_name": "Orbit Electronics Ltd",
+   "customer_name": "Delta Clinic",
+   "subtotal": 1981.39,
+   "tax": 198.14,
+   "total": 2179.53,
+   "currency": "GBP",
+   "line_items": [
+    {
+     "description": "Desk Lamp",
+     "quantity": 6,
+     "unit_price": 49.84,
+     "amount": 299.04
+    },
+    {
+     "description": "Laptop Stand",
+     "quantity": 7,
+     "unit_price": 16.57,
+     "amount": 115.99
+    },
+    {
+     "description": "Keyboard",
+     "quantity": 9,
+     "unit_price": 174.04,
+     "amount": 1566.36
+    }
+   ]
+  },
+  "expect_review": false
+ },
+ "inv_006.png": {
+  "expect": {
+   "invoice_number": "INV-20240006",
+   "invoice_date": "2024-05-23",
+   "supplier_name": "Pioneer Logistics Ltd",
+   "customer_name": "Alpha Consulting",
+   "subtotal": 613.16,
+   "tax": 91.97,
+   "total": 705.13,
+   "currency": "USD",
+   "line_items": [
+    {
+     "description": "Desk Lamp",
+     "quantity": 2,
+     "unit_price": 283.68,
+     "amount": 567.36
+    },
+    {
+     "description": "LED Monitor",
+     "quantity": 2,
+     "unit_price": 22.9,
+     "amount": 45.8
+    }
+   ]
+  },
+  "expect_review": false
+ },
+ "inv_007.xlsx": {
+  "expect": {
+   "invoice_number": "INV-20240007",
+   "invoice_date": "2024-03-10",
+   "supplier_name": "Orbit Electronics Ltd",
+   "customer_name": "Rahim Stores",
+   "subtotal": 4860.14,
+   "tax": 0.0,
+   "total": 4860.14,
+   "currency": "EUR",
+   "line_items": [
+    {
+     "description": "Office Chair",
+     "quantity": 1,
+     "unit_price": 214.28,
+     "amount": 214.28
+    },
+    {
+     "description": "Notebook Pack",
+     "quantity": 4,
+     "unit_price": 120.47,
+     "amount": 481.88
+    },
+    {
+     "description": "Notebook Pack",
+     "quantity": 9,
+     "unit_price": 137.47,
+     "amount": 1237.23
+    },
+    {
+     "description": "Laptop Stand",
+     "quantity": 8,
+     "unit_price": 251.9,
+     "amount": 2015.2
+    },
+    {
+     "description": "Desk Lamp",
+     "quantity": 5,
+     "unit_price": 182.31,
+     "amount": 911.55
+    }
+   ]
+  },
+  "expect_review": false
+ },
+ "inv_008.csv": {
+  "expect": {
+   "invoice_number": "INV-20240008",
+   "invoice_date": "2024-11-12",
+   "supplier_name": "Northwind Traders Co.",
+   "customer_name": "Rahim Stores",
+   "subtotal": 1038.14,
+   "tax": 155.72,
+   "total": 1193.86,
+   "currency": "GBP",
+   "line_items": [
+    {
+     "description": "LED Monitor",
+     "quantity": 8,
+     "unit_price": 67.28,
+     "amount": 538.24
+    },
+    {
+     "description": "Desk Lamp",
+     "quantity": 2,
+     "unit_price": 66.76,
+     "amount": 133.52
+    },
+    {
+     "description": "USB-C Cable",
+     "quantity": 2,
+     "unit_price": 183.19,
+     "amount": 366.38
+    }
+   ]
+  },
+  "expect_review": false
+ },
+ "inv_009.pdf": {
+  "expect": {
+   "invoice_number": "INV-20240009",
+   "invoice_date": "2024-07-18",
+   "supplier_name": "Pioneer Logistics Ltd",
+   "customer_name": "City Mart Bangladesh",
+   "subtotal": 1875.87,
+   "tax": 281.38,
+   "total": 2157.25,
+   "currency": "USD",
+   "line_items": [
+    {
+     "description": "HDMI Adapter",
+     "quantity": 6,
+     "unit_price": 210.12,
+     "amount": 1260.72
+    },
+    {
+     "description": "Office Chair",
+     "quantity": 5,
+     "unit_price": 123.03,
+     "amount": 615.15
+    }
+   ]
+  },
+  "expect_review": false
+ },
+ "inv_010.pdf": {
+  "expect": {
+   "invoice_number": "INV-20240010",
+   "invoice_date": "2024-01-04",
+   "supplier_name": "Acme Trading Ltd",
+   "customer_name": "City Mart Bangladesh",
+   "subtotal": 5063.78,
+   "tax": 0.0,
+   "total": 5063.78,
+   "currency": "GBP",
+   "line_items": [
+    {
+     "description": "USB-C Cable",
+     "quantity": 2,
+     "unit_price": 74.26,
+     "amount": 148.52
+    },
+    {
+     "description": "Office Chair",
+     "quantity": 7,
+     "unit_price": 91.91,
+     "amount": 643.37
+    },
+    {
+     "description": "USB-C Cable",
+     "quantity": 7,
+     "unit_price": 22.31,
+     "amount": 156.17
+    },
+    {
+     "description": "USB-C Cable",
+     "quantity": 10,
+     "unit_price": 283.7,
+     "amount": 2837.0
+    },
+    {
+     "description": "USB-C Cable",
+     "quantity": 8,
+     "unit_price": 159.84,
+     "amount": 1278.72
+    }
+   ]
+  },
+  "expect_review": false
+ },
+ "inv_011.pdf": {
+  "expect": {
+   "invoice_number": "INV-20240011",
+   "invoice_date": "2024-07-22",
+   "supplier_name": "Orbit Electronics Ltd",
+   "customer_name": "Rahim Stores",
+   "subtotal": 1640.04,
+   "tax": 82.0,
+   "total": 1732.04,
+   "currency": "BDT",
+   "line_items": [
+    {
+     "description": "Wireless Mouse",
+     "quantity": 6,
+     "unit_price": 228.06,
+     "amount": 1368.36
+    },
+    {
+     "description": "Desk Lamp",
+     "quantity": 6,
+     "unit_price": 45.28,
+     "amount": 271.68
+    }
+   ]
+  },
+  "expect_review": true
+ },
+ "inv_012.png": {
+  "expect": {
+   "invoice_number": "INV-20240012",
+   "invoice_date": "2024-04-21",
+   "supplier_name": "Summit Hardware Inc",
+   "customer_name": "Rahim Stores",
+   "subtotal": 2276.34,
+   "tax": 113.82,
+   "total": 2390.16,
+   "currency": "EUR",
+   "line_items": [
+    {
+     "description": "Laptop Stand",
+     "quantity": 6,
+     "unit_price": 104.49,
+     "amount": 626.94
+    },
+    {
+     "description": "HDMI Adapter",
+     "quantity": 5,
+     "unit_price": 234.12,
+     "amount": 1170.6
+    },
+    {
+     "description": "USB-C Cable",
+     "quantity": 10,
+     "unit_price": 47.88,
+     "amount": 478.8
+    }
+   ]
+  },
+  "expect_review": false
+ },
+ "inv_013.jpg": {
+  "expect": {
+   "invoice_number": "INV-20240013",
+   "invoice_date": "2024-03-03",
+   "supplier_name": "Blue Ocean Supplies Ltd",
+   "customer_name": "City Mart Bangladesh",
+   "subtotal": 1945.74,
+   "tax": 0.0,
+   "total": 1945.74,
+   "currency": "BDT",
+   "line_items": [
+    {
+     "description": "USB-C Cable",
+     "quantity": 6,
+     "unit_price": 162.49,
+     "amount": 974.94
+    },
+    {
+     "description": "Desk Lamp",
+     "quantity": 1,
+     "unit_price": 298.16,
+     "amount": 298.16
+    },
+    {
+     "description": "Printer Paper A4",
+     "quantity": 4,
+     "unit_price": 168.16,
+     "amount": 672.64
+    }
+   ]
+  },
+  "expect_review": false
+ },
+ "inv_014.tiff": {
+  "expect": {
+   "invoice_number": "INV-20240014",
+   "invoice_date": "2024-05-08",
+   "supplier_name": "Summit Hardware Inc",
+   "customer_name": "Zenith Retail",
+   "subtotal": 1174.38,
+   "tax": 117.44,
+   "total": 1291.82,
+   "currency": "BDT",
+   "line_items": [
+    {
+     "description": "Printer Paper A4",
+     "quantity": 10,
+     "unit_price": 87.48,
+     "amount": 874.8
+    },
+    {
+     "description": "Printer Paper A4",
+     "quantity": 3,
+     "unit_price": 99.86,
+     "amount": 299.58
+    }
+   ]
+  },
+  "expect_review": false
+ },
+ "inv_015.png": {
+  "expect": {
+   "invoice_number": "INV-20240015",
+   "invoice_date": "2024-12-10",
+   "supplier_name": "Pioneer Logistics Ltd",
+   "customer_name": "Rahim Stores",
+   "subtotal": 5179.4,
+   "tax": 517.94,
+   "total": 5697.34,
+   "currency": "USD",
+   "line_items": [
+    {
+     "description": "HDMI Adapter",
+     "quantity": 6,
+     "unit_price": 13.01,
+     "amount": 78.06
+    },
+    {
+     "description": "Keyboard",
+     "quantity": 6,
+     "unit_price": 160.19,
+     "amount": 961.14
+    },
+    {
+     "description": "HDMI Adapter",
+     "quantity": 7,
+     "unit_price": 282.1,
+     "amount": 1974.7
+    },
+    {
+     "description": "Office Chair",
+     "quantity": 10,
+     "unit_price": 216.55,
+     "amount": 2165.5
+    }
+   ]
+  },
+  "expect_review": false
+ },
+ "inv_016.xlsx": {
+  "expect": {
+   "invoice_number": "INV-20240016",
+   "invoice_date": "2024-09-04",
+   "supplier_name": "Acme Trading Ltd",
+   "customer_name": "Rahim Stores",
+   "subtotal": 5752.71,
+   "tax": 575.27,
+   "total": 6327.98,
+   "currency": "USD",
+   "line_items": [
+    {
+     "description": "Keyboard",
+     "quantity": 8,
+     "unit_price": 90.24,
+     "amount": 721.92
+    },
+    {
+     "description": "Desk Lamp",
+     "quantity": 7,
+     "unit_price": 161.77,
+     "amount": 1132.39
+    },
+    {
+     "description": "Printer Paper A4",
+     "quantity": 10,
+     "unit_price": 103.39,
+     "amount": 1033.9
+    },
+    {
+     "description": "USB-C Cable",
+     "quantity": 10,
+     "unit_price": 286.45,
+     "amount": 2864.5
+    }
+   ]
+  },
+  "expect_review": false
+ },
+ "inv_017.csv": {
+  "expect": {
+   "invoice_number": "INV-20240017",
+   "invoice_date": "2024-04-05",
+   "supplier_name": "Acme Trading Ltd",
+   "customer_name": "Alpha Consulting",
+   "subtotal": 418.38,
+   "tax": 0.0,
+   "total": 418.38,
+   "currency": "USD",
+   "line_items": [
+    {
+     "description": "Notebook Pack",
+     "quantity": 2,
+     "unit_price": 27.98,
+     "amount": 55.96
+    },
+    {
+     "description": "Printer Paper A4",
+     "quantity": 2,
+     "unit_price": 181.21,
+     "amount": 362.42
+    }
+   ]
+  },
+  "expect_review": false
+ },
+ "inv_018.pdf": {
+  "expect": {
+   "invoice_number": "INV-20240018",
+   "invoice_date": "2024-04-04",
+   "supplier_name": "Greenfield Foods Limited",
+   "customer_name": "Zenith Retail",
+   "subtotal": 3327.89,
+   "tax": 166.39,
+   "total": 3494.28,
+   "currency": "BDT",
+   "line_items": [
+    {
+     "description": "Wireless Mouse",
+     "quantity": 8,
+     "unit_price": 11.44,
+     "amount": 91.52
+    },
+    {
+     "description": "LED Monitor",
+     "quantity": 9,
+     "unit_price": 187.61,
+     "amount": 1688.49
+    },
+    {
+     "description": "Keyboard",
+     "quantity": 6,
+     "unit_price": 257.98,
+     "amount": 1547.88
+    }
+   ]
+  },
+  "expect_review": false
+ },
+ "corrupt.pdf": {
+  "expect": null,
+  "expect_fail": true
+ },
+ "corrupt.xlsx": {
+  "expect": null,
+  "expect_fail": true
+ },
+ "empty.csv": {
+  "expect": null,
+  "expect_fail": true
+ },
+ "zz_duplicate.pdf": {
+  "expect": {
+   "invoice_number": "INV-20240001",
+   "invoice_date": "2024-02-08",
+   "supplier_name": "Blue Ocean Supplies Ltd",
+   "customer_name": "Delta Clinic",
+   "subtotal": 1984.73,
+   "tax": 297.71,
+   "total": 2282.44,
+   "currency": "GBP",
+   "line_items": [
+    {
+     "description": "Office Chair",
+     "quantity": 3,
+     "unit_price": 121.47,
+     "amount": 364.41
+    },
+    {
+     "description": "Laptop Stand",
+     "quantity": 2,
+     "unit_price": 247.28,
+     "amount": 494.56
+    },
+    {
+     "description": "Notebook Pack",
+     "quantity": 6,
+     "unit_price": 176.92,
+     "amount": 1061.52
+    },
+    {
+     "description": "Wireless Mouse",
+     "quantity": 4,
+     "unit_price": 16.06,
+     "amount": 64.24
+    }
+   ]
+  },
+  "expect_review": true,
+  "duplicate_of": "inv_001.pdf"
+ },
+ "missing_fields.pdf": {
+  "expect": {
+   "invoice_number": null,
+   "invoice_date": null,
+   "total": 42.5
+  },
+  "expect_review": true
+ }
+}

@@ -1,0 +1,4 @@
+invoice_no,invoice_date,vendor,client,currency,item,qty,price,line total,subtotal,tax,total
+INV-20240008,2024-11-12,Northwind Traders Co.,Rahim Stores,GBP,LED Monitor,8,67.28,538.24,1038.14,155.72,1193.86
+INV-20240008,2024-11-12,Northwind Traders Co.,Rahim Stores,GBP,Desk Lamp,2,66.76,133.52,1038.14,155.72,1193.86
+INV-20240008,2024-11-12,Northwind Traders Co.,Rahim Stores,GBP,USB-C Cable,2,183.19,366.38,1038.14,155.72,1193.86

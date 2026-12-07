@@ -10,7 +10,7 @@ services:
       - path: .env
         required: false
     environment:
-      DATABASE_URL: postgresql://docintel:docintel@db:5432/docintel
+      DATABASE_URL: postgresql+psycopg2://docintel:docintel@db:5432/docintel
       CORS_ORIGINS: http://localhost:3000
     volumes: [uploads:/app/uploads]
     depends_on: { db: { condition: service_healthy } }

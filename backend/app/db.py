@@ -5,8 +5,13 @@ from sqlalchemy import (Column, DateTime, ForeignKey, Integer, String, Text, Flo
 from sqlalchemy.orm import declarative_base, relationship, sessionmaker
 from .config import settings
 
+_url = settings.database_url
+if _url.startswith("postgres://"):  # normalise URLs from Heroku/Render style providers
+    _url = _url.replace("postgres://", "postgresql+psycopg2://", 1)
+elif _url.startswith("postgresql://"):
+    _url = _url.replace("postgresql://", "postgresql+psycopg2://", 1)
 kw = {"connect_args": {"check_same_thread": False}} if settings.database_url.startswith("sqlite") else {}
-engine = create_engine(settings.database_url, pool_pre_ping=True, **kw)
+engine = create_engine(_url, pool_pre_ping=True, **kw)
 SessionLocal = sessionmaker(bind=engine, expire_on_commit=False)
 Base = declarative_base()
 

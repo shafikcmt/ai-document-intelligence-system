@@ -99,8 +99,17 @@ class ProcessingEvent(Base):
     document = relationship("Document", back_populates="history")
 
 
-def init_db():
-    Base.metadata.create_all(engine)
+def init_db(retries: int = 15):
+    """Create tables; retry so a slow-starting DB or two workers racing don't crash startup."""
+    import time
+    for attempt in range(retries):
+        try:
+            Base.metadata.create_all(engine)
+            return
+        except Exception:
+            if attempt == retries - 1:
+                raise
+            time.sleep(2)
 
 
 def log_event(db, doc_id, event, detail=""):

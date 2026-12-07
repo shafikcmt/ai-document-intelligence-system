@@ -4,6 +4,14 @@ const scenes = [
   { id: 's01', kind: 'title', dur: 7,
     bn: 'এআই-পাওয়ার্ড ডকুমেন্ট ইন্টেলিজেন্স সিস্টেম', en: 'AI-Powered Document Intelligence System',
     sub: 'মোহাম্মদ শফিকুল ইসলাম · Care Guide — AI Engineer Assessment' },
+  { id: 's01b', kind: 'tech', dur: 11, tag: 'টেকনোলজি স্ট্যাক',
+    bn: 'পাইথন ও ফাস্ট এপিআই ব্যাকএন্ড, ওসিআর ও ডাটা প্রসেসিং, পোস্টগ্রেস ডাটাবেস, আর নেক্সট জেএস ফ্রন্টএন্ড।',
+    cards: [['Backend','FastAPI · Python 3.12 · SQLAlchemy'],['Document processing','PyMuPDF · Tesseract OCR · Pillow'],
+            ['Spreadsheets','pandas · openpyxl · xlrd'],['AI extraction','Claude API (optional) + rule-based fallback'],
+            ['Database & search','PostgreSQL 16 · keyword + semantic search'],['Frontend','Next.js 14 · React 18'],
+            ['Testing','pytest · 52 automated tests'],['Deployment','Docker Compose · db + backend + frontend']] },
+  { id: 's01c', img: '18', dur: 11, tag: 'ডকার · Docker Compose',
+    bn: 'একটি কমান্ডে, ডকার কম্পোজ দিয়ে ডাটাবেস, ব্যাকএন্ড আর ফ্রন্টএন্ড, তিনটি সার্ভিস একসাথে চালু হয়।' },
   { id: 's02', img: '11', dur: 9, tag: 'ড্যাশবোর্ড',
     bn: 'ইনভয়েস, স্ক্যান আর স্প্রেডশিট একসাথে আপলোড হয়, ব্যাকগ্রাউন্ডে প্রসেস হয়, আর লাইভ স্ট্যাটাস দেখা যায়।' },
   { id: 's03', img: '12', dur: 8, tag: 'আপলোড',
@@ -20,6 +28,12 @@ const scenes = [
     bn: 'তথ্য না পাওয়া গেলে সিস্টেম অনুমান করে না, ফাঁকা রাখে।',
     pts: ['৫২টি অটোমেটেড টেস্ট পাস করেছে', 'মূল্যায়নের ডাটাসেট সিনথেটিক, তাই বাস্তব নির্ভুলতা কম হবে', 'সোর্স কোড ও ডকুমেন্টেশন GitHub-এ: shafikcmt/ai-document-intelligence-system'] },
 ];
+const techCss = `
+.grid{position:absolute;top:150px;left:100px;right:100px;display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.card{background:rgba(255,255,255,.13);border:2px solid rgba(255,255,255,.25);border-radius:18px;padding:22px 28px}
+.card b{display:block;font-family:'Noto Sans',sans-serif;font-size:26px;color:#a5b4fc;text-transform:uppercase;letter-spacing:.05em;margin-bottom:6px}
+.card span{font-family:'Noto Sans',sans-serif;font-size:36px;font-weight:600}
+`;
 const css = `
 *{box-sizing:border-box;margin:0}
 body{width:1920px;height:1080px;font-family:'Noto Sans Bengali','Noto Sans',sans-serif;background:linear-gradient(135deg,#1e1b4b,#312e81 55%,#4f46e5);color:#fff;overflow:hidden}
@@ -41,6 +55,7 @@ body{width:1920px;height:1080px;font-family:'Noto Sans Bengali','Noto Sans',sans
     let body;
     if (s.kind === 'title') body = `<div class="title"><h1>${s.bn}</h1><h2>${s.en}</h2><div class="sub">${s.sub}</div></div>`;
     else if (s.kind === 'end') body = `<div class="title end"><h1 style="font-size:64px">${s.bn}</h1><ul>${s.pts.map(x => `<li>${x.replace(/GitHub-এ: (.*)/, 'GitHub-এ: <span class="gh">$1</span>')}</li>`).join('')}</ul></div>`;
+    else if (s.kind === 'tech') body = `<style>${techCss}</style><div class="tag">${s.tag}</div><div class="grid">${s.cards.map(c => `<div class="card"><b>${c[0]}</b><span>${c[1]}</span></div>`).join('')}</div><div class="cap">${s.bn}</div>`;
     else body = `<div class="tag">${s.tag}</div><img class="shot" src="data:image/png;base64,${require('fs').readFileSync(path.resolve('src', s.img + '.png')).toString('base64')}"><div class="cap">${s.bn}</div>`;
     await p.setContent(`<style>${css}</style><body><div class="stage">${body}</div></body>`);
     await p.waitForTimeout(400);

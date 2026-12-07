@@ -2,15 +2,12 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { api } from "./api";
 
-const COLORS = { queued: "#8b95a1", processing: "#2563eb", done: "#16a34a", needs_review: "#d97706", failed: "#dc2626" };
+const COLORS = { queued: "#94a3b8", processing: "#2563eb", done: "#16a34a", needs_review: "#d97706", failed: "#dc2626" };
+const LABEL = { needs_review: "needs review" };
 const FIELDS = ["invoice_number", "invoice_date", "supplier_name", "customer_name", "subtotal", "tax", "total", "currency"];
 const NUMERIC = new Set(["subtotal", "tax", "total"]);
 
-const Badge = ({ s }) => (
-  <span style={{ background: COLORS[s] || "#999", color: "#fff", borderRadius: 10, padding: "2px 10px", fontSize: 12 }}>{s}</span>
-);
-const card = { background: "#fff", borderRadius: 10, padding: 16, boxShadow: "0 1px 3px rgba(0,0,0,.08)", marginBottom: 16 };
-const btn = { padding: "6px 12px", borderRadius: 6, border: "1px solid #c5ccd3", background: "#fff", cursor: "pointer" };
+const Pill = ({ s }) => <span className="pill" style={{ background: COLORS[s] || "#999" }}>{LABEL[s] || s}</span>;
 
 export default function Home() {
   const [docs, setDocs] = useState([]);
@@ -19,19 +16,20 @@ export default function Home() {
   const [searchQ, setSearchQ] = useState("");
   const [mode, setMode] = useState("hybrid");
   const [results, setResults] = useState(null);
-  const [msg, setMsg] = useState("");
+  const [msg, setMsg] = useState(null);
   const [busy, setBusy] = useState(false);
+  const [over, setOver] = useState(false);
   const fileRef = useRef();
 
   const refresh = useCallback(async () => {
     try {
       const p = Object.fromEntries(Object.entries(filter).filter(([, v]) => v));
       setDocs((await api.list({ ...p, limit: 100 })).items);
-    } catch (e) { setMsg(e.message); }
+    } catch (e) { setMsg({ text: e.message, err: true }); }
   }, [filter]);
 
   useEffect(() => { refresh(); }, [refresh]);
-  useEffect(() => {  // poll while anything is in flight
+  useEffect(() => {
     const active = docs.some((d) => d.status === "queued" || d.status === "processing");
     if (!active) return;
     const t = setInterval(refresh, 1500);
@@ -44,9 +42,10 @@ export default function Home() {
     try {
       const r = await api.upload(files);
       const bad = r.documents.filter((d) => d.error);
-      setMsg(bad.length ? bad.map((b) => `${b.filename}: ${b.error}`).join("; ") : `${r.documents.length} file(s) queued`);
+      setMsg(bad.length ? { text: bad.map((b) => `${b.filename}: ${b.error}`).join("; "), err: true }
+                        : { text: `${r.documents.length} file(s) queued for processing` });
       refresh();
-    } catch (e) { setMsg(e.message); }
+    } catch (e) { setMsg({ text: e.message, err: true }); }
     setBusy(false);
     if (fileRef.current) fileRef.current.value = "";
   };
@@ -56,93 +55,120 @@ export default function Home() {
     e.preventDefault();
     setResults(searchQ ? (await api.search(searchQ, mode)).results : null);
   };
-  const counts = docs.reduce((a, d) => ({ ...a, [d.status]: (a[d.status] || 0) + 1 }), {});
-  const finished = docs.filter((d) => d.status !== "queued" && d.status !== "processing").length;
+  const c = docs.reduce((a, d) => ({ ...a, [d.status]: (a[d.status] || 0) + 1 }), {});
+  const inflight = (c.queued || 0) + (c.processing || 0);
+  const finished = docs.length - inflight;
 
   return (
-    <main style={{ maxWidth: 1200, margin: "0 auto", padding: 24 }}>
-      <h1 style={{ marginTop: 0 }}>AI Document Intelligence</h1>
-      {msg && <div style={{ ...card, background: "#eef4ff" }} onClick={() => setMsg("")}>{msg}</div>}
-
-      <section style={card}
-        onDragOver={(e) => e.preventDefault()}
-        onDrop={(e) => { e.preventDefault(); upload(e.dataTransfer.files); }}>
-        <strong>Upload</strong> — PDF, JPG, PNG, TIFF, XLSX, XLS, CSV (drag & drop or choose multiple)
-        <div style={{ marginTop: 8 }}>
-          <input ref={fileRef} type="file" multiple accept=".pdf,.jpg,.jpeg,.png,.tif,.tiff,.xlsx,.xls,.csv"
-            onChange={(e) => upload(e.target.files)} disabled={busy} />
+    <>
+      <header className="topbar">
+        <div className="wrap">
+          <h1>AI Document Intelligence</h1>
+          <p>Extract, validate and search invoices from PDFs, scans, images and spreadsheets</p>
         </div>
-        {docs.length > 0 && (
-          <div style={{ marginTop: 12 }}>
-            <div style={{ height: 8, background: "#e5e8ec", borderRadius: 4, overflow: "hidden" }}>
-              <div style={{ width: `${(finished / docs.length) * 100}%`, height: "100%", background: "#16a34a", transition: "width .3s" }} />
-            </div>
-            <small>{finished}/{docs.length} processed · {Object.entries(counts).map(([k, v]) => `${k}: ${v}`).join(" · ")}</small>
-          </div>
-        )}
-      </section>
+      </header>
+      <main className="wrap main">
+        <div className="stats">
+          <div className="stat"><b>{docs.length}</b><span>Documents</span></div>
+          <div className="stat ok"><b>{c.done || 0}</b><span>Done</span></div>
+          <div className="stat warn"><b>{c.needs_review || 0}</b><span>Needs review</span></div>
+          <div className="stat err"><b>{c.failed || 0}</b><span>Failed</span></div>
+          <div className="stat info"><b>{inflight}</b><span>In progress</span></div>
+        </div>
 
-      <section style={card}>
-        <form onSubmit={doSearch} style={{ display: "flex", gap: 8 }}>
-          <input value={searchQ} onChange={(e) => setSearchQ(e.target.value)} placeholder="Search processed documents…"
-            style={{ flex: 1, padding: 8 }} />
-          <select value={mode} onChange={(e) => setMode(e.target.value)}>
-            <option value="hybrid">hybrid</option><option value="keyword">keyword</option><option value="semantic">semantic</option>
-          </select>
-          <button style={btn}>Search</button>
-          {results && <button type="button" style={btn} onClick={() => { setResults(null); setSearchQ(""); }}>Clear</button>}
-        </form>
-        {results && (
-          <ul>{results.length === 0 && <li>No results</li>}
-            {results.map((r) => (
-              <li key={r.id}><a href="#" onClick={(e) => { e.preventDefault(); open(r.id); }}>{r.filename}</a> <Badge s={r.status} /> <small>score {r.score}</small></li>
-            ))}
-          </ul>
-        )}
-      </section>
+        {msg && <div className={"toast" + (msg.err ? " err" : "")} onClick={() => setMsg(null)}><span>{msg.text}</span><span>✕</span></div>}
 
-      <div style={{ display: "grid", gridTemplateColumns: selected ? "1fr 1.2fr" : "1fr", gap: 16 }}>
-        <section style={card}>
-          <div style={{ display: "flex", gap: 8, marginBottom: 8, alignItems: "center" }}>
-            <strong style={{ flex: 1 }}>Documents ({docs.length})</strong>
-            <select value={filter.status} onChange={(e) => setFilter({ ...filter, status: e.target.value })}>
-              <option value="">all</option>
-              {Object.keys(COLORS).map((s) => <option key={s}>{s}</option>)}
-            </select>
-            <input placeholder="filter text" value={filter.q} onChange={(e) => setFilter({ ...filter, q: e.target.value })} />
-            <button style={btn} onClick={async () => { const r = await api.reprocessFailed(); setMsg(`${r.requeued.length} failed job(s) requeued`); refresh(); }}>
-              Retry failed
-            </button>
+        <section className="card">
+          <div className={"drop" + (over ? " over" : "")}
+            onClick={() => fileRef.current?.click()}
+            onDragOver={(e) => { e.preventDefault(); setOver(true); }}
+            onDragLeave={() => setOver(false)}
+            onDrop={(e) => { e.preventDefault(); setOver(false); upload(e.dataTransfer.files); }}>
+            <div className="big">{busy ? "Uploading…" : "Drop files here or click to browse"}</div>
+            <small>PDF · JPG · PNG · TIFF · XLSX · XLS · CSV — multiple files supported</small>
+            <input ref={fileRef} type="file" multiple hidden accept=".pdf,.jpg,.jpeg,.png,.tif,.tiff,.xlsx,.xls,.csv"
+              onChange={(e) => upload(e.target.files)} />
           </div>
-          <table style={{ width: "100%", borderCollapse: "collapse", fontSize: 14 }}>
-            <thead><tr style={{ textAlign: "left" }}><th>File</th><th>Status</th><th>Pages</th><th>Time</th></tr></thead>
-            <tbody>
-              {docs.map((d) => (
-                <tr key={d.id} onClick={() => open(d.id)} style={{ cursor: "pointer", background: selected?.id === d.id ? "#eef4ff" : "" }}>
-                  <td>{d.filename}</td><td><Badge s={d.status} /></td><td>{d.page_count || "-"}</td>
-                  <td>{d.processing_ms != null ? `${d.processing_ms} ms` : "-"}</td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
+          {docs.length > 0 && (
+            <>
+              <div className="progress"><div style={{ width: `${(finished / docs.length) * 100}%` }} /></div>
+              <small className="muted">{finished} of {docs.length} processed</small>
+            </>
+          )}
         </section>
-        {selected && <Detail doc={selected} onClose={() => setSelected(null)} onChange={() => { open(selected.id); refresh(); }} />}
-      </div>
-    </main>
+
+        <section className="card">
+          <form onSubmit={doSearch} className="row">
+            <input className="grow" value={searchQ} onChange={(e) => setSearchQ(e.target.value)}
+              placeholder="🔍  Search by supplier, invoice number, or any text…" />
+            <select value={mode} onChange={(e) => setMode(e.target.value)}>
+              <option value="hybrid">Hybrid</option><option value="keyword">Keyword</option><option value="semantic">Semantic</option>
+            </select>
+            <button className="primary">Search</button>
+            {results && <button type="button" onClick={() => { setResults(null); setSearchQ(""); }}>Clear</button>}
+          </form>
+          {results && (
+            <ul className="results">{results.length === 0 && <li className="muted">No results</li>}
+              {results.map((r) => (
+                <li key={r.id}><a href="#" onClick={(e) => { e.preventDefault(); open(r.id); }}>{r.filename}</a>{" "}
+                  <Pill s={r.status} /> <small className="muted">score {r.score}</small></li>
+              ))}
+            </ul>
+          )}
+        </section>
+
+        <div className={"layout" + (selected ? " split" : "")}>
+          <section className="card">
+            <div className="row" style={{ marginBottom: 12 }}>
+              <h2 className="grow" style={{ margin: 0 }}>Documents</h2>
+              <select value={filter.status} onChange={(e) => setFilter({ ...filter, status: e.target.value })}>
+                <option value="">All statuses</option>
+                {Object.keys(COLORS).map((s) => <option key={s} value={s}>{LABEL[s] || s}</option>)}
+              </select>
+              <input placeholder="Filter text" value={filter.q} onChange={(e) => setFilter({ ...filter, q: e.target.value })} />
+              <button onClick={async () => { const r = await api.reprocessFailed(); setMsg({ text: `${r.requeued.length} failed job(s) requeued` }); refresh(); }}>
+                ↻ Retry failed
+              </button>
+            </div>
+            <table>
+              <thead><tr><th>File</th><th>Status</th><th>Pages</th><th>Time</th></tr></thead>
+              <tbody>
+                {docs.map((d) => (
+                  <tr key={d.id} onClick={() => open(d.id)} className={selected?.id === d.id ? "sel" : ""}>
+                    <td className="name" title={d.filename}>{d.filename}</td>
+                    <td><Pill s={d.status} /></td>
+                    <td>{d.page_count || "–"}</td>
+                    <td className="muted">{d.processing_ms != null ? `${d.processing_ms} ms` : "–"}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+            {docs.length === 0 && <div className="empty">No documents yet. Upload some above to get started.</div>}
+          </section>
+          {selected && <Detail doc={selected} onClose={() => setSelected(null)} onChange={() => { open(selected.id); refresh(); }} />}
+        </div>
+      </main>
+    </>
   );
 }
 
 function Detail({ doc, onClose, onChange }) {
   return (
-    <section style={card}>
-      <div style={{ display: "flex", justifyContent: "space-between" }}>
-        <strong>{doc.filename}</strong> <button style={btn} onClick={onClose}>×</button>
+    <section className="card">
+      <div className="row">
+        <h2 className="grow" style={{ margin: 0, wordBreak: "break-all" }}>{doc.filename}</h2>
+        <button onClick={onClose}>✕</button>
       </div>
-      <p><Badge s={doc.status} /> {doc.method && <small>via {doc.method} · {doc.page_count} page(s)</small>}</p>
-      {doc.error && <p style={{ color: "#dc2626" }}>Error: {doc.error} <button style={btn} onClick={async () => { await api.reprocess(doc.id); onChange(); }}>Reprocess</button></p>}
+      <p><Pill s={doc.status} /> {doc.method && <small className="muted">&nbsp;via {doc.method} · {doc.page_count} page(s)</small>}</p>
+      {doc.error && (
+        <div className="toast err" style={{ cursor: "default" }}>
+          <span>{doc.error}</span>
+          <button onClick={async () => { await api.reprocess(doc.id); onChange(); }}>Reprocess</button>
+        </div>
+      )}
       {doc.invoices.map((inv) => <InvoiceForm key={inv.id + "-" + inv.corrected + "-" + inv.validation_errors.length} inv={inv} onSaved={onChange} />)}
-      <details><summary>Processing history</summary>
-        <ul>{doc.history.map((h, i) => <li key={i}><small>{h.at} — {h.event} {h.detail}</small></li>)}</ul>
+      <details style={{ marginTop: 14 }}><summary className="muted">Processing history</summary>
+        <ul>{doc.history.map((h, i) => <li key={i}><small className="muted">{h.at.replace("T", " ").slice(0, 19)} — <b>{h.event}</b> {h.detail}</small></li>)}</ul>
       </details>
     </section>
   );
@@ -160,37 +186,39 @@ function InvoiceForm({ inv, onSaved }) {
     setSaving(false);
     onSaved();
   };
-  const errFor = (f) => inv.validation_errors.filter((e) => e.field === f);
+  const bad = (f) => inv.validation_errors.some((e) => e.field === f);
   return (
-    <div style={{ borderTop: "1px solid #e5e8ec", paddingTop: 8, marginTop: 8 }}>
-      <small>confidence {inv.confidence} {inv.corrected && "· manually corrected"} {inv.needs_review && <b style={{ color: "#d97706" }}>· needs review</b>}</small>
-      <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 8, marginTop: 8 }}>
+    <div className="inv">
+      <div className="row" style={{ marginBottom: 10 }}>
+        <small className="muted">Confidence <b>{Math.round((inv.confidence || 0) * 100)}%</b></small>
+        {inv.corrected && <span className="pill" style={{ background: "#0ea5e9" }}>corrected</span>}
+        {inv.needs_review && <span className="pill" style={{ background: "#d97706" }}>needs review</span>}
+      </div>
+      <div className="grid2">
         {FIELDS.map((f) => (
-          <label key={f} style={{ fontSize: 13 }}>
-            {f.replace("_", " ")}
-            <input value={v[f]} onChange={(e) => setV({ ...v, [f]: e.target.value })}
-              style={{ width: "100%", padding: 6, boxSizing: "border-box", borderColor: errFor(f).length ? "#dc2626" : "#c5ccd3" }}
-              placeholder="(not found)" />
+          <label key={f} className="f">{f.replace("_", " ")}
+            <input className={bad(f) ? "bad" : ""} value={v[f]} placeholder="(not found)"
+              onChange={(e) => setV({ ...v, [f]: e.target.value })} />
           </label>
         ))}
       </div>
       {items.length > 0 && (
-        <table style={{ width: "100%", fontSize: 13, marginTop: 8 }}>
-          <thead><tr style={{ textAlign: "left" }}><th>Description</th><th>Qty</th><th>Unit</th><th>Amount</th></tr></thead>
+        <table className="items" style={{ marginTop: 14 }}>
+          <thead><tr><th>Description</th><th>Qty</th><th>Unit price</th><th>Amount</th></tr></thead>
           <tbody>{items.map((it, i) => (
-            <tr key={i}>{["description", "quantity", "unit_price", "amount"].map((k) => (
-              <td key={k}><input style={{ width: "95%" }} value={it[k] ?? ""}
+            <tr key={i} style={{ cursor: "default" }}>{["description", "quantity", "unit_price", "amount"].map((k) => (
+              <td key={k}><input value={it[k] ?? ""}
                 onChange={(e) => setItems(items.map((x, j) => j === i ? { ...x, [k]: k === "description" ? e.target.value : e.target.value === "" ? null : Number(e.target.value) } : x))} /></td>
             ))}</tr>
           ))}</tbody>
         </table>
       )}
       {inv.validation_errors.length > 0 && (
-        <ul style={{ fontSize: 13 }}>{inv.validation_errors.map((e, i) => (
-          <li key={i} style={{ color: e.severity === "error" ? "#dc2626" : "#b45309" }}>[{e.code}] {e.message}</li>
+        <ul className="issues">{inv.validation_errors.map((e, i) => (
+          <li key={i} className={e.severity}><b>{e.code.replace(/_/g, " ")}</b> — {e.message}</li>
         ))}</ul>
       )}
-      <button style={{ ...btn, background: "#2563eb", color: "#fff" }} onClick={save} disabled={saving}>{saving ? "Saving…" : "Save corrections"}</button>
+      <button className="primary" onClick={save} disabled={saving}>{saving ? "Saving…" : "Save corrections"}</button>
     </div>
   );
 }

@@ -16,7 +16,7 @@ Docs: [architecture](docs/architecture.md) · [schema](docs/schema.sql) · [eval
 
 ## Quick start (Docker)
 ```bash
-cp .env.example .env        # optionally add ANTHROPIC_API_KEY
+# optional: copy .env.example to .env and add ANTHROPIC_API_KEY (works without it)
 docker compose up --build
 ```
 UI: http://localhost:3000 · API docs: http://localhost:8000/docs
